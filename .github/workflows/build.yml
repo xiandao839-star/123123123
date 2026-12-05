@@ -1,0 +1,15 @@
+name: Build Naraka Ext
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C++20
+        run: |
+          mkdir build
+          g++ -std=c++20 -O2 -municode -mwindows naraka_ext.cpp -o build/naraka_ext.exe -luser32 -lgdi32 -ldwmapi -static
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naraka_ext_windows
+          path: build/naraka_ext.exe
